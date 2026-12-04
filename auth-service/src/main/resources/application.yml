@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/devtrack_auth}
+    username: ${DB_USER:devtrack}
+    password: ${DB_PASSWORD:devtrack123}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+
+jwt:
+  secret: ${JWT_SECRET:DevTrackSuperSecretKeyThatIsAtLeast32BytesLong2024}
+  expiration: 86400000
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
