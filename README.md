@@ -141,32 +141,48 @@ statusChangeListener.onStatusChanged(taskId, oldStatus, newStatus);
 
 ### Prerequisites
 
-- Docker & Docker Compose
-- Node.js 20+ and npm
-- Java 17 (only if running backend without Docker)
+- Docker Desktop for Windows, installed and running (includes Docker Compose)
+- Node.js 20.19+ or 22.12+ and npm
+- Java 17 and Maven only if running the backend without Docker
 
-### Quick Start
+### Run locally on Windows
 
-```bash
-# 1. Clone the repo
-git clone https://github.com/yourusername/Dev-Track.git
-cd Dev-Track
+Open Command Prompt or PowerShell in the project directory.
 
-# 2. Start backend + databases via Docker
-docker-compose up --build
+#### 1. Start the backend and databases
 
-# 3. In a new terminal, start the frontend
-cd frontend
-cp .env.example .env   # Uses localhost URLs by default
-npm install
+In the first terminal, run:
+
+```bat
+cd /d "C:\Users\asus\Downloads\Project Manager App"
+docker compose up --build
+```
+
+Keep this terminal open while using the app. Docker Desktop must be running. Compose starts the two PostgreSQL databases and the auth and task services.
+
+#### 2. Start the frontend
+
+Open a second terminal and run:
+
+```bat
+cd /d "C:\Users\asus\Downloads\Project Manager App\frontend"
+npm ci
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`.
+Run `npm ci` once after cloning or when dependencies change. For later runs, use `npm run dev`.
+
+#### 3. Open and use the app
+
+Open the URL printed by Vite, usually `http://localhost:5173`. Register an account and use the shared sprint board. Keep both terminals running while using the app.
+
+#### Stop the app
+
+Press `Ctrl+C` in each terminal. The databases persist between runs in Docker volumes.
 
 ### What happens on startup
 
-1. Docker Compose starts 4 containers: `auth-db`, `task-db`, `auth-service`, `task-service`
+1. Docker Compose starts 4 containers: `auth-db`, `task-db`, `auth-service`, and `task-service`
 2. Both databases auto-create their tables via `schema.sql` (Spring Boot `sql.init.mode=always`)
 3. Task database seeds 1 sample sprint + 5 sample tasks
 4. Register a new user, login, and start using the Kanban board
